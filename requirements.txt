@@ -1,6 +1,7 @@
-numpy
-pandas
-scipy
-scikit-learn
-xgboost
-matplotlib
+# Versions of Chapter 5, Table 5.1. XGBoost results vary slightly between versions (see README).
+xgboost==3.2.*
+scikit-learn==1.8.*
+pandas==3.0.*
+numpy==2.4.*
+scipy==1.18.*
+matplotlib==3.10.*

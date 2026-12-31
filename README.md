@@ -62,7 +62,19 @@ Versions used (Chapter 5, Table 5.1): Python 3.14, scikit-learn 1.8, XGBoost 3.2
 Hybrid APDF on the binary test set: accuracy 98.0%, F1 0.974, ROC-AUC 0.998.
 Linear SVM 98.4%, logistic regression 98.3%. Three-class engine: accuracy 97.0%, macro F1 0.948.
 AI-generated phishing detected at threshold 0.50: 87.4% (human-written: 97.3%).
-Small differences between machines and library versions are possible.
+XGBoost results change slightly with the library version, so install the versions in `requirements.txt`.
+
+Re-run check (31 December 2026), same script and data, Python 3.13:
+
+| Result | Chapter 5 | XGBoost 3.2.0, scikit-learn 1.8.0 | XGBoost 3.5.0, scikit-learn 1.9.1 |
+|---|---|---|---|
+| Hybrid accuracy (binary) | 98.0% | 97.8% | 97.9% |
+| Human phishing detected at 0.50 | 97.3% | 97.0% | 97.6% |
+| AI phishing detected at 0.50 | 87.4% | 92.2% | 89.3% |
+| Three-class macro F1 | 0.948 | 0.948 | 0.954 |
+| AI-vs-human classifier accuracy | 83.5% | 83.5% | 83.5% |
+
+The dataset counts, the linear and random-forest models, the AI-vs-human classifier and the stylometric table are identical in every run.
 
 ## Known limitations
 
