@@ -1,0 +1,296 @@
+{
+  "dataset": {
+    "zefang_total": 18096,
+    "zefang_legit": 11124,
+    "zefang_human_phish": 6972,
+    "ai_phish_unique": 103,
+    "ai_phish_by_model": {
+      "llama-3": 26,
+      "gpt-4": 26,
+      "claude-3-haiku": 26,
+      "mistral-large": 25
+    },
+    "tomshe_human_phish_unique": 103
+  },
+  "binary_models": {
+    "Logistic regression (TF-IDF)": {
+      "accuracy": 0.9832,
+      "precision": 0.9793,
+      "recall": 0.9771,
+      "f1": 0.9782,
+      "roc_auc": 0.9984
+    },
+    "Linear SVM (TF-IDF)": {
+      "accuracy": 0.9839,
+      "precision": 0.9804,
+      "recall": 0.9776,
+      "f1": 0.979,
+      "roc_auc": 0.9984
+    },
+    "Random forest (TF-IDF)": {
+      "accuracy": 0.9699,
+      "precision": 0.9501,
+      "recall": 0.973,
+      "f1": 0.9615,
+      "roc_auc": 0.9962
+    },
+    "XGBoost (features only)": {
+      "accuracy": 0.9156,
+      "precision": 0.9117,
+      "recall": 0.8646,
+      "f1": 0.8875,
+      "roc_auc": 0.9717
+    },
+    "XGBoost (TF-IDF only)": {
+      "accuracy": 0.9721,
+      "precision": 0.9504,
+      "recall": 0.9788,
+      "f1": 0.9644,
+      "roc_auc": 0.9964
+    },
+    "Hybrid APDF (TF-IDF + features)": {
+      "accuracy": 0.9775,
+      "precision": 0.9713,
+      "recall": 0.9702,
+      "f1": 0.9707,
+      "roc_auc": 0.9978
+    }
+  },
+  "binary_confusion": [
+    [
+      2731,
+      50
+    ],
+    [
+      52,
+      1691
+    ]
+  ],
+  "binary_test_n": 4524,
+  "latency_ms_mean": 3.9,
+  "evasion": {
+    "flag_0.40": {
+      "human_phish_caught": 0.9834,
+      "ai_phish_caught": 0.9417
+    },
+    "detect_0.50": {
+      "human_phish_caught": 0.9702,
+      "ai_phish_caught": 0.9223
+    },
+    "malicious_0.70": {
+      "human_phish_caught": 0.9484,
+      "ai_phish_caught": 0.767
+    },
+    "human_phish_mean_score": 0.9475,
+    "ai_phish_mean_score": 0.8102,
+    "per_llm": {
+      "claude-3-haiku": {
+        "n": 26,
+        "caught_0.50": 1.0,
+        "mean_score": 0.8519
+      },
+      "gpt-4": {
+        "n": 26,
+        "caught_0.50": 0.8462,
+        "mean_score": 0.775
+      },
+      "llama-3": {
+        "n": 26,
+        "caught_0.50": 0.8462,
+        "mean_score": 0.7414
+      },
+      "mistral-large": {
+        "n": 25,
+        "caught_0.50": 1.0,
+        "mean_score": 0.875
+      }
+    }
+  },
+  "ai_vs_human": {
+    "n_ai": 103,
+    "n_human": 103,
+    "accuracy": 0.835,
+    "f1": 0.8317,
+    "precision": 0.8485,
+    "recall": 0.8155
+  },
+  "threeclass": {
+    "accuracy": 0.9711,
+    "macro_f1": 0.9483,
+    "per_class": {
+      "legit": {
+        "precision": 0.977,
+        "recall": 0.976,
+        "f1": 0.9765,
+        "support": 1000
+      },
+      "human": {
+        "precision": 0.9653,
+        "recall": 0.9678,
+        "f1": 0.9665,
+        "support": 776
+      },
+      "ai": {
+        "precision": 0.92,
+        "recall": 0.8846,
+        "f1": 0.902,
+        "support": 26
+      }
+    },
+    "confusion": [
+      [
+        976,
+        24,
+        0
+      ],
+      [
+        23,
+        751,
+        2
+      ],
+      [
+        0,
+        3,
+        23
+      ]
+    ],
+    "labels": [
+      "legit",
+      "human",
+      "ai"
+    ]
+  },
+  "feature_importance": [
+    [
+      "exclaim",
+      0.1771
+    ],
+    [
+      "has_click_here",
+      0.1434
+    ],
+    [
+      "url_len_max",
+      0.0749
+    ],
+    [
+      "reward",
+      0.0675
+    ],
+    [
+      "n_urls",
+      0.0528
+    ],
+    [
+      "fear",
+      0.0471
+    ],
+    [
+      "type_token_ratio",
+      0.0431
+    ],
+    [
+      "upper_ratio",
+      0.0389
+    ],
+    [
+      "func_word_ratio",
+      0.0295
+    ],
+    [
+      "persuasion_total",
+      0.0282
+    ],
+    [
+      "urgency",
+      0.0246
+    ],
+    [
+      "punct_ratio",
+      0.0218
+    ],
+    [
+      "digit_ratio",
+      0.0215
+    ],
+    [
+      "sent_count",
+      0.0195
+    ],
+    [
+      "word_count",
+      0.0188
+    ]
+  ],
+  "shap_example": {
+    "text": "   Dear Esther Lindsley,\n    We have detected a problem with your account. Please click here to confirm your identity and update your account details. If you did not request this email, please ignore it. Thank you for your cooperation.\n    The Finance and Investment Department of the Bank of Romania",
+    "pred_phish_prob": 0.9999,
+    "top_indicators": [
+      [
+        "has_click_here",
+        3.8226
+      ],
+      [
+        "func_word_ratio",
+        2.4113
+      ],
+      [
+        "sent_len_std",
+        0.9776
+      ],
+      [
+        "type_token_ratio",
+        0.6373
+      ],
+      [
+        "exclaim",
+        -0.5201
+      ],
+      [
+        "imperative",
+        0.4741
+      ],
+      [
+        "typo_proxy",
+        0.4689
+      ]
+    ]
+  },
+  "stylometry": {
+    "word_count": {
+      "ai_mean": 110.107,
+      "human_mean": 48.437,
+      "p": 1.0326041455945828e-21
+    },
+    "avg_sent_len": {
+      "ai_mean": 12.401,
+      "human_mean": 14.128,
+      "p": 0.01263728642660139
+    },
+    "sent_len_std": {
+      "ai_mean": 7.038,
+      "human_mean": 6.149,
+      "p": 0.056943360016362396
+    },
+    "type_token_ratio": {
+      "ai_mean": 0.698,
+      "human_mean": 0.831,
+      "p": 1.2693770991851746e-20
+    },
+    "readability": {
+      "ai_mean": 45.014,
+      "human_mean": 55.243,
+      "p": 4.5389712603948897e-08
+    },
+    "typo_proxy": {
+      "ai_mean": 0.005,
+      "human_mean": 0.002,
+      "p": 9.96512735386196e-05
+    },
+    "persuasion_total": {
+      "ai_mean": 8.311,
+      "human_mean": 1.903,
+      "p": 6.398325489131049e-26
+    }
+  }
+}
